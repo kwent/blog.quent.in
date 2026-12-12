@@ -54,11 +54,8 @@ jobs:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
           TZ: America/Los_Angeles
-        run: |
-          hugo \
-            --gc \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+        # Use the configured HTTPS baseURL even when Pages reports HTTP behind Cloudflare.
+        run: hugo --gc --minify
 
       - name: Cache save
         uses: actions/cache/save@v6
