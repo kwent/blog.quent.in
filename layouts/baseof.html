@@ -56,32 +56,23 @@
   {{- $needSidebar := and .IsPage $tocEnabled .Fragments.Headings (or (eq $tocPosition "left") (eq $tocPosition "right"))
   -}}
 
-  <div
-    class="grid grid-cols-1 {{ if $needSidebar }}xl:grid-cols-[minmax(14rem,1fr)_auto_minmax(14rem,1fr)]{{ end }} gap-3 p-4">
-
-    {{- /* Left area */ -}}
-    {{- if $needSidebar -}}
-    {{- if eq $tocPosition "left" -}}
-    <aside class="toc-aside-left hidden xl:block" aria-label="Left TOC">
-      {{ partial "ui/toc-sidebar.html" . }}
-    </aside>
-    {{- else -}}
-    <div class="hidden xl:block" aria-hidden="true"></div>
-    {{- end -}}
-    {{- end -}}
-
-    {{- /* Main content area */ -}}
+  <div class="p-4">
     <main class="mx-auto w-full" style="max-width: {{ $contentMaxWidth }}">
       <!-- Reading progress bar -->
       {{ partial "ui/reading-progress.html" . }}
 
       {{ partial "navigation/header.html" . }}
 
-      <div class="px-4 py-6">
+      <div class="px-4 py-6{{ if $needSidebar }} with-toc toc-{{ $tocPosition }}{{ end }}">
         {{ if in (slice "taxonomy" "term") .Kind }}
           {{ partial "navigation/breadcrumb.html" . }}
         {{ end }}
         {{ block "main" . }}{{ end }}
+        {{ if $needSidebar }}
+          <aside class="contents-rail">
+            {{ partial "ui/toc-sidebar.html" . }}
+          </aside>
+        {{ end }}
       </div>
 
       {{ partial "layout/footer.html" . }}
@@ -94,17 +85,6 @@
       {{ partial "features/katex.html" . }}
       {{ partial "features/mermaid.html" . }}
     </main>
-
-    {{- /* Right area */ -}}
-    {{- if $needSidebar -}}
-    {{- if eq $tocPosition "right" -}}
-    <aside class="toc-aside-right hidden xl:block" aria-label="Right TOC">
-      {{ partial "ui/toc-sidebar.html" . }}
-    </aside>
-    {{- else -}}
-    <div class="hidden xl:block" aria-hidden="true"></div>
-    {{- end -}}
-    {{- end -}}
 
   </div>
 </body>

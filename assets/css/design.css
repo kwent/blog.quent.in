@@ -40,7 +40,34 @@ html[data-theme] body {
   background-color:var(--background);
   color:var(--foreground);
 }
-html.front main { max-width: 70rem !important }
+html { scrollbar-gutter:stable }
+.contents-rail { display:none }
+@media(min-width:60rem) {
+  main .essay-head:has(.essay-cover) {
+    display:grid;
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+    align-items:center;
+    gap:clamp(2rem,5vw,5rem);
+    max-width:none;
+    padding:1.5rem 0 2.5rem;
+    border-bottom:1px solid var(--border);
+  }
+  main .essay-head .essay-cover img { margin:0 }
+  .essay-title { min-width:0 }
+}
+@media(min-width:66rem) {
+  .with-toc:has(.essay-head) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 15rem;
+    column-gap:4rem;
+  }
+  .with-toc > * { grid-column:1/-1; min-width:0 }
+  .with-toc:has(.essay-head) > article.essay { grid-column:1; grid-row:2; margin-inline:0; max-width:none }
+  .with-toc:has(.essay-head) .contents-rail { display:block; grid-column:2; grid-row:2; padding-top:3.8rem }
+  .with-toc.toc-left:has(.essay-head) { grid-template-columns:15rem minmax(0,1fr) }
+  .with-toc.toc-left:has(.essay-head) > article.essay { grid-column:2 }
+  .with-toc.toc-left:has(.essay-head) .contents-rail { grid-column:1 }
+}
 .mast,.identity,.mast nav,.utilities,.channels,.profile,.section-line,.stamp {
   display:flex;
   align-items:center;
@@ -135,7 +162,7 @@ main header h1 { font-family:var(--display); font-weight:var(--weight); letter-s
 }
 .listing { border-top:1px solid var(--border); padding:1.6rem 0 }
 .listing h2 { font-size:clamp(1.35rem,3vw,1.95rem) }
-.essay-head,.bio,.topics,main article.essay { max-width:42rem; margin-inline:auto }
+.essay-head,.bio,.topics,main article.essay { max-width:49rem; margin-inline:auto }
 .essay-head,.bio { padding:2rem 0; border-bottom:1px solid var(--border) }
 .essay-head .stamp { flex-wrap:wrap; gap:.55rem }
 .essay-head .stamp a { margin-right:auto; color:var(--primary) }
@@ -189,19 +216,53 @@ main .essay blockquote {
 }
 main .essay blockquote p { margin:.6em 0 }
 main .essay :not(pre)>code { font-size:.85em; padding:.12em .3em; background:var(--muted); border-radius:4px }
-main .essay .code-block-container { position:relative; border-radius:8px; border:1px solid var(--border); background:var(--card); margin:1.5rem 0 }
-main .essay .code-block-header,.copy-code-btn { cursor:pointer; font:500 .85rem/1.5 system-ui,sans-serif; padding:.8rem 1rem; color:var(--muted-foreground) }
-main .essay .code-block-header { padding-right:7rem; background:var(--muted); border-radius:8px }
-.copy-code-btn { position:absolute; right:0; top:0 }
-.copy-code-btn:hover { color:var(--primary) }
-main .essay .code-block-container pre { padding:1rem; border-radius:0 0 8px 8px }
+main .essay .code-block-container {
+  position:relative;
+  margin:1.75rem 0;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--card);
+  overflow:hidden;
+}
+main .essay .code-block-container details { margin:0; border:0; border-radius:0; background:none }
+main .essay details .code-block-header {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  min-height:2.8rem;
+  padding:.6rem 7rem .6rem 1rem;
+  color:var(--muted-foreground);
+  background:none;
+  border:0;
+  font:600 .75rem/1.5 system-ui,sans-serif;
+  letter-spacing:.06em;
+}
+main .essay details .code-block-header::before,main .essay summary::-webkit-details-marker { display:none }
+main .essay details[open] .code-block-header { border-bottom:1px solid var(--border) }
+.code-block-header svg { flex:none; color:var(--primary) }
+details[open] .code-block-header svg { transform:rotate(90deg) }
+main .essay .copy-code-btn {
+  position:absolute;
+  inset:.35rem .45rem auto auto;
+  padding:0 .65rem;
+  height:2.1rem;
+  color:var(--muted-foreground);
+  font:500 .8rem/1 system-ui,sans-serif;
+  cursor:pointer;
+  border-radius:5px;
+}
+main .essay .copy-code-btn:hover { color:var(--foreground); background:var(--muted) }
+main .essay .code-block-container details > .highlight { margin:0; padding:0 }
 main .essay pre { margin:0; overflow-x:auto; line-height:1.6; overflow-wrap:normal; font-size:.92rem; tab-size:2 }
-main .essay pre code { font-size:inherit }
+main .essay .code-block-container pre { padding:1.2rem clamp(.85rem,2vw,1.45rem); background:none; border:0 }
+main .essay pre code { display:block; background:none; padding:0; font:inherit; font-family:ui-monospace,Menlo,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere }
+main .essay pre code::before,main .essay pre code::after { content:none }
+main .essay pre .line { display:block }
 html:not(.dark) .essay .chroma { --chroma-k:#ab1d28; --chroma-bp:#535961 }
 main .essay table { display:block; overflow-x:auto; font: .95rem/1.55 system-ui,sans-serif; margin:2rem 0 }
 main .essay :is(th,td) { padding:.75rem 1rem; border-bottom:1px solid var(--border); vertical-align:top; min-width:7rem; overflow-wrap:normal }
 main .essay th { background:var(--muted); color:var(--foreground); font-weight:600 }
-#toc-sidebar { position:sticky; top:12vh; max-width:15rem; margin-top:12rem; padding:0 1rem; font-size:.86rem }
+#toc-sidebar { position:sticky; top:12vh; max-width:15rem; border-left:1px solid var(--border); padding-left:1.4rem; font-size:.86rem }
 #toc-sidebar h2 { margin-bottom:1rem; font-weight:600 }
 #toc-sidebar-content { max-height:75vh; overflow:auto; color:var(--muted-foreground); overflow-wrap:anywhere }
 #toc-sidebar-content a { display:block; padding:.32rem 0; line-height:1.35 }

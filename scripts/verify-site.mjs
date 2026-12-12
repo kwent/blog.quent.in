@@ -61,6 +61,13 @@ await preview(async base => {
     await page.getByRole("link", {name: "Older post", exact: false}).first().click();
     await page.waitForURL(base + posts[1].link);
     assert.equal(cards.size, posts.length);
+
+    const masthead = page.locator(".mast");
+    const articleHeader = await masthead.boundingBox();
+    await page.goto(base + "/");
+    const homeHeader = await masthead.boundingBox();
+    assert.equal(articleHeader.x, homeHeader.x, "Header shifts when opening an article");
+    assert.equal(articleHeader.width, homeHeader.width, "Article header changes width");
   } catch (error) {
     failures.push(error.message);
   } finally {

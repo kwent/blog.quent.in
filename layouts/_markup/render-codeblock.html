@@ -3,7 +3,10 @@
 {{ $collapsed := or .Attributes.collapsed (ge (len (split .Inner "\n")) $limit) }}
 <div class="code-block-container">
   <details {{ if not $collapsed }}open{{ end }}>
-    <summary class="code-block-header">{{ $label }}</summary>
+    <summary class="code-block-header">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      {{ $label }}
+    </summary>
     {{ (transform.HighlightCodeBlock .).Wrapped }}
   </details>
   <button class="copy-code-btn" type="button" hidden aria-live="polite">Copy code</button>
