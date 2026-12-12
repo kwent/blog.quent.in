@@ -1,19 +1,21 @@
 {{ define "main" }}
 
   <header class="essay-head">
-    <div class="stamp">
-      <a href="{{ "posts/" | relURL }}">← Writing</a>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      · {{ .ReadingTime }} min read
-    </div>
-    <h1>{{ .Title }}</h1>
-    {{ with .Params.summary }}<p>{{ . | plainify }}</p>{{ end }}
-    <div class="article-actions">
-      <a class="byline" href="{{ "about/" | relURL }}">
-        <img src="{{ partialCached "content/avatar.html" . }}" width="32" height="32" alt="">
-        {{ site.Title }}
-      </a>
-      <button type="button" id="copy-link" hidden aria-live="polite">Copy link</button>
+    <div class="essay-title">
+      <div class="stamp">
+        <a href="{{ "posts/" | relURL }}">← Writing</a>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        · {{ .ReadingTime }} min read
+      </div>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.summary }}<p>{{ . | plainify }}</p>{{ end }}
+      <div class="article-actions">
+        <a class="byline" href="{{ "about/" | relURL }}">
+          <img src="{{ partialCached "content/avatar.html" . }}" width="32" height="32" alt="">
+          {{ site.Title }}
+        </a>
+        <button type="button" id="copy-link" hidden aria-live="polite">Copy link</button>
+      </div>
     </div>
     {{ with resources.Get "js/article.js" | minify | fingerprint }}
       <script defer src="{{ .RelPermalink }}"></script>

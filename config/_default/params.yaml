@@ -40,7 +40,7 @@ header:
 dock: "scroll"
 
 # Content width
-contentWidth: "56rem"
+contentWidth: "70rem"
 
 # TOC (Table of Contents)
 toc:
