@@ -12,7 +12,12 @@ const runs = process.argv.includes("--quick") ? 1 : 3;
 const devices = process.argv[2] === "--quick" ? ["mobile"] : ["mobile", "desktop"];
 
 await preview(async base => {
-  const chrome = await launch({chromePath, chromeFlags: ["--headless", "--disable-dev-shm-usage"]});
+  const chromeFlags = ["--headless", "--disable-dev-shm-usage"];
+  // The hosted Ubuntu runner restricts user namespaces for Playwright's Chromium.
+  if (process.env.GITHUB_ACTIONS === "true" && process.platform === "linux") {
+    chromeFlags.push("--no-sandbox");
+  }
+  const chrome = await launch({ chromePath, chromeFlags });
   try {
     log("| Page | Device | Performance | Accessibility | Best practices | SEO |");
     log("| --- | --- | --- | --- | --- | --- |");
