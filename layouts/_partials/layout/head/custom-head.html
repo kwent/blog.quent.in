@@ -1,3 +1,7 @@
+{{ if .IsHome }}
+<meta name="google-site-verification" content="RkPw1l9TRPvyJ4jBg8EXZomkXog8zMhIq0Cj44WqpXU" />
+{{ end }}
+
 {{/* Custom head - include CSS fixes */}}
 {{ with resources.Get "css/custom.css" }}
   {{ $css := . | minify }}
