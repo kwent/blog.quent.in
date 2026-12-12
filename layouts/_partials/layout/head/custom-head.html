@@ -15,14 +15,14 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": {{ .Title | jsonify }},
-  "url": {{ .Permalink | jsonify }},
-  "datePublished": {{ .Date.Format "2006-01-02T15:04:05Z07:00" | jsonify }},
-  "dateModified": {{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" | jsonify }},
+  "headline": {{ .Title }},
+  "url": {{ .Permalink }},
+  "datePublished": {{ .Date.Format "2006-01-02T15:04:05Z07:00" }},
+  "dateModified": {{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }},
   "wordCount": {{ .WordCount }},
   "timeRequired": "PT{{ .ReadingTime }}M",
-  {{ with .Params.cover }}"image": {{ . | absURL | jsonify }},{{ end }}
-  {{ with .Params.summary }}"description": {{ . | jsonify }},{{ end }}
+  {{ with .Params.cover }}"image": {{ . | absURL }},{{ end }}
+  {{ with .Params.summary }}"description": {{ . }},{{ end }}
   "author": {
     "@type": "Person",
     "name": "Quentin Rousseau",
@@ -46,9 +46,9 @@
 {
   "@context": "https://schema.org",
   "@type": "Blog",
-  "name": {{ site.Title | jsonify }},
-  "url": {{ site.BaseURL | jsonify }},
-  "description": {{ site.Params.description | jsonify }},
+  "name": {{ site.Title }},
+  "url": {{ site.BaseURL }},
+  "description": {{ site.Params.description }},
   "author": {
     "@type": "Person",
     "name": "Quentin Rousseau",

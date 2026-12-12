@@ -10,7 +10,15 @@ updates:
           - minor
           - patch
 
-  - package-ecosystem: pip
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      browser-checks:
+        update-types: [minor, patch]
+
+  - package-ecosystem: uv
     directory: /
     schedule:
       interval: weekly

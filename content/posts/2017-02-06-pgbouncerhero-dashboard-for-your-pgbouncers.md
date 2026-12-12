@@ -4,7 +4,7 @@ aliases:
 categories:
 - development
 - web
-cover: /images/covers/pgbouncerhero-dashboard-for-your-pgbouncers.png
+cover: /images/covers/enhanced/pgbouncerhero-dashboard-for-your-pgbouncers.webp
 date: 2017-02-06T10:00:00-0700
 slug: pgbouncerhero-dashboard-for-your-pgbouncers
 tags:

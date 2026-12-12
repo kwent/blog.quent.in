@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <header class="directory">
+    <h1>{{ .Data.Term }}</h1>
+    <a href="{{ .Parent.RelPermalink }}">All {{ .Data.Plural }}</a>
+    <a href="{{ "archives/" | relURL }}">Archives</a>
+  </header>
+  {{ range .Pages }}
+    {{ partial "content/listing.html" . }}
+  {{ end }}
+{{ end }}

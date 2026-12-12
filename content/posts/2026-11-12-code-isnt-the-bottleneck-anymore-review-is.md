@@ -1,7 +1,7 @@
 ---
 categories:
 - development
-cover: /images/covers/code-isnt-the-bottleneck-anymore-review-is.png
+cover: /images/covers/enhanced/code-isnt-the-bottleneck-anymore-review-is.webp
 date: 2026-11-12T09:00:00-0800
 draft: false
 slug: code-isnt-the-bottleneck-anymore-review-is

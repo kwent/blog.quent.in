@@ -1,0 +1,9 @@
+{{/* Only load the viewer for pages with standalone figures. */}}
+{{ $lightbox := merge site.Params.lightbox (.Params.lightbox | default dict) }}
+{{ $enabled := and .IsPage $lightbox.enabled (in .Content "image-figure") }}
+{{ .Scratch.Set "lightboxEnabled" $enabled }}
+{{ if $enabled }}
+<script>
+  window.HUGO_GALLERY_CONFIG = { lightbox: true, lightbox_options: {{ $lightbox }} };
+</script>
+{{ end }}

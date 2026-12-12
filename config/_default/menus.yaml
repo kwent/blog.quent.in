@@ -1,31 +1,13 @@
 main:
-  - identifier: nav.posts
-    name: Posts
+  - name: Writing
     pageRef: /posts
     weight: 10
-    params:
-      icon: posts
-
-  - identifier: nav.categories
-    name: Categories
-    pageRef: /categories
-    weight: 20
-    params:
-      icon: categories
-
-  - identifier: nav.tags
-    name: Tags
-    pageRef: /tags
-    weight: 30
-    params:
-      icon: tags
-
-  - identifier: nav.archives
-    name: Archives
+  - name: Archives
     pageRef: /archives
-    weight: 40
-    params:
-      icon: archive
+    weight: 20
+  - name: About
+    pageRef: /about
+    weight: 30
 
 # Footer menu
 footer:

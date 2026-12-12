@@ -7,7 +7,7 @@ categories:
 - development
 - script
 - system
-cover: /images/covers/windows-management-instrumentation-wmi-linux-client.png
+cover: /images/covers/enhanced/windows-management-instrumentation-wmi-linux-client.webp
 date: '2012-07-18T11:45:26'
 disqus_identifier: '770344688'
 slug: windows-management-instrumentation-wmi-linux-client

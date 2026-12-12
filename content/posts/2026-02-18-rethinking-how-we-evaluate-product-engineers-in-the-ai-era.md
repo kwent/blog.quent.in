@@ -4,7 +4,7 @@ aliases:
 categories:
 - engineering
 - leadership
-cover: /images/covers/rethinking-how-we-evaluate-product-engineers-in-the-ai-era.png
+cover: /images/covers/enhanced/rethinking-how-we-evaluate-product-engineers-in-the-ai-era.webp
 date: 2026-02-18 12:24:08
 slug: rethinking-how-we-evaluate-product-engineers-in-the-ai-era
 tags:

@@ -4,7 +4,7 @@ aliases:
 - /posts/2026/02/24/stop-building-mcp-servers-for-tools-that-already-have-a-cli/
 categories:
 - development
-cover: /images/covers/your-ai-agent-doesnt-need-an-mcp-server-it-needs-a-good-cli.png
+cover: /images/covers/enhanced/your-ai-agent-doesnt-need-an-mcp-server-it-needs-a-good-cli.webp
 date: 2026-02-24 23:27:05
 slug: your-ai-agent-doesnt-need-an-mcp-server-it-needs-a-good-cli
 tags:

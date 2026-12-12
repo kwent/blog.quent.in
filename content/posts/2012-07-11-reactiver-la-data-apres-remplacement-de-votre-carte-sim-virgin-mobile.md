@@ -5,7 +5,7 @@ aliases:
 author: Quentin
 categories:
 - mobile
-cover: /images/covers/reactiver-la-data-apres-remplacement-de-votre-carte-sim-virgin-mobile.png
+cover: /images/covers/enhanced/reactiver-la-data-apres-remplacement-de-votre-carte-sim-virgin-mobile.webp
 date: '2012-07-11T15:00:21'
 disqus_identifier: '760586028'
 slug: reactiver-la-data-apres-remplacement-de-votre-carte-sim-virgin-mobile

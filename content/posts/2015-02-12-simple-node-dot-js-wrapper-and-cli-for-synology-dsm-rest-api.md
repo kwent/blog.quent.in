@@ -6,7 +6,7 @@ categories:
 - development
 - script
 - system
-cover: /images/covers/simple-node-dot-js-wrapper-and-cli-for-synology-dsm-rest-api.png
+cover: /images/covers/enhanced/simple-node-dot-js-wrapper-and-cli-for-synology-dsm-rest-api.webp
 date: 2015-02-12T16:54:19+0100
 slug: simple-node-dot-js-wrapper-and-cli-for-synology-dsm-rest-api
 tags:

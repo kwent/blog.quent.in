@@ -7,7 +7,7 @@ categories:
 - development
 - script
 - system
-cover: /images/covers/how-to-install-microsoft-sql-server-odbc-driver-1-0-for-linux.png
+cover: /images/covers/enhanced/how-to-install-microsoft-sql-server-odbc-driver-1-0-for-linux.webp
 date: '2012-07-12T15:10:37'
 disqus_identifier: '762175272'
 slug: how-to-install-microsoft-sql-server-odbc-driver-1-0-for-linux

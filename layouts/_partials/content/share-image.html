@@ -1,0 +1,29 @@
+{{/* Draw on a narrow panel first so Hugo wraps the headline before the artwork. */}}
+{{ $url := site.Params.author.avatar | absURL }}
+{{ with .Params.cover }}
+  {{ $url = . | absURL }}
+  {{ with resources.Get (strings.TrimPrefix "/" .) }}
+    {{ $art := .Fill "544x408 center png" }}
+    {{ $ink := resources.Get "social/ink.png" }}
+    {{ $font := resources.Get "social/DMSerifDisplay-Regular.ttf" }}
+    {{ $size := 56 }}
+    {{ if gt (strings.RuneCount $.Title) 42 }}{{ $size = 48 }}{{ end }}
+    {{ if gt (strings.RuneCount $.Title) 78 }}{{ $size = 39 }}{{ end }}
+    {{ range split $.Title " " }}
+      {{ if gt (strings.RuneCount .) 18 }}{{ $size = 34 }}{{ end }}
+    {{ end }}
+    {{ $title := replaceRE " +([!?:])" "$1" $.Title }}
+    {{ $panel := ($ink.Resize "566x630 png").Filter
+      (images.Text $title (dict "font" $font "size" $size "x" 56 "y" 315 "aligny" "center" "color" "#faf8f3" "linespacing" 5))
+    }}
+    {{ $card := $panel.Filter
+      (images.Padding 0 634 0 0 "#101010")
+      (images.Overlay $art 604 111)
+      (images.Text site.Title (dict "font" $font "size" 31 "x" 56 "y" 52 "color" "#faf8f3"))
+      (images.Text "blog.quent.in" (dict "size" 25 "x" 56 "y" 548 "color" "#e5b66b"))
+      (images.Process "jpg q90")
+    }}
+    {{ $url = $card.Permalink }}
+  {{ end }}
+{{ end }}
+{{ return $url }}

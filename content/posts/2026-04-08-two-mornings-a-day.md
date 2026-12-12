@@ -3,7 +3,7 @@ aliases:
 - /posts/2026/04/08/two-mornings-a-day/
 categories:
 - life
-cover: /images/covers/two-mornings-a-day.png
+cover: /images/covers/enhanced/two-mornings-a-day.webp
 date: 2026-04-08 08:00:00
 slug: two-mornings-a-day
 tags:

@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <header class="directory">
+    <h1>{{ .Title }}</h1>
+    <a href="{{ "categories/" | relURL }}">Categories</a>
+    <a href="{{ "tags/" | relURL }}">Tags</a>
+  </header>
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  <div class="catalog">
+    {{ partial "content/filter.html" (dict "label" "Filter by title, topic or year" "unit" "post") }}
+    {{ range $posts.GroupByDate "2006" }}
+      <section class="archive-year">
+        <h2 class="year" id="{{ .Key }}">{{ .Key }}</h2>
+        {{ range .Pages }}{{ partial "content/entry.html" . }}{{ end }}
+      </section>
+    {{ end }}
+  </div>
+{{ end }}

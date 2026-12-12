@@ -3,7 +3,7 @@ aliases:
 - /posts/2026/07/19/chat-sdk-ruby-one-gem-every-channel/
 categories:
 - development
-cover: /images/covers/chat-sdk-ruby-one-gem-every-channel.png
+cover: /images/covers/enhanced/chat-sdk-ruby-one-gem-every-channel.webp
 date: 2026-07-19 12:00:00
 slug: chat-sdk-ruby-one-gem-every-channel
 tags:

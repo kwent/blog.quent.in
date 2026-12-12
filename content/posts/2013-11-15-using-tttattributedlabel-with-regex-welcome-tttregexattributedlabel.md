@@ -7,7 +7,7 @@ categories:
 - development
 - ios
 - mobile
-cover: /images/covers/using-tttattributedlabel-with-regex-welcome-tttregexattributedlabel.png
+cover: /images/covers/enhanced/using-tttattributedlabel-with-regex-welcome-tttregexattributedlabel.webp
 date: '2013-11-15T02:03:37'
 disqus_identifier: '1967095620'
 slug: using-tttattributedlabel-with-regex-welcome-tttregexattributedlabel

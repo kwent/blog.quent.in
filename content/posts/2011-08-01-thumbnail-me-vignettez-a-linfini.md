@@ -5,7 +5,7 @@ aliases:
 author: Quentin
 categories:
 - development
-cover: /images/covers/thumbnail-me-vignettez-a-linfini.png
+cover: /images/covers/enhanced/thumbnail-me-vignettez-a-linfini.webp
 date: '2011-08-01T09:55:58'
 disqus_identifier: '382022628'
 slug: thumbnail-me-vignettez-a-linfini

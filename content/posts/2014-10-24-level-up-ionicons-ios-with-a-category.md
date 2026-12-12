@@ -6,7 +6,7 @@ categories:
 - development
 - ios
 - mobile
-cover: /images/covers/level-up-ionicons-ios-with-a-category.png
+cover: /images/covers/enhanced/level-up-ionicons-ios-with-a-category.webp
 date: 2014-10-25T00:02:54-0700
 slug: level-up-ionicons-ios-with-a-category
 tags:

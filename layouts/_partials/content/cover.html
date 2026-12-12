@@ -1,0 +1,27 @@
+{{ $featured := .featured }}
+{{ with .page.Params.cover }}
+  {{ $src := . | relURL }}
+  {{ $small := "" }}
+  {{ $path := strings.TrimPrefix "/" . }}
+  {{ if and hugo.IsServer site.Params.previewCovers }}
+    {{ $stem := strings.TrimSuffix (path.Ext $path) (path.Base $path) }}
+    {{ $preview := printf "images/covers/%s-journal.png" $stem }}
+    {{ if resources.Get $preview }}{{ $path = $preview }}{{ end }}
+  {{ end }}
+  {{ with resources.Get $path }}
+    {{ if and $featured (gt .Width 640) }}
+      {{ $small = (.Resize "640x webp q85").RelPermalink }}
+    {{ end }}
+    {{ if not $featured }}
+      {{ $src = (.Resize "256x webp q82").RelPermalink }}
+    {{ else if ne .MediaType.SubType "webp" }}
+      {{ $src = (.Resize "960x webp q85").RelPermalink }}
+    {{ else }}
+      {{ $src = .RelPermalink }}
+    {{ end }}
+  {{ end }}
+  <picture>
+    {{ with $small }}<source media="(max-width: 800px)" srcset="{{ . }}">{{ end }}
+    <img src="{{ $src }}" width="640" height="480" alt="" decoding="async" {{ if $featured }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+  </picture>
+{{ end }}

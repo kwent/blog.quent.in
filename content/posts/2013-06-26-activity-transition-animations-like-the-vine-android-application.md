@@ -6,7 +6,7 @@ author: Quentin
 categories:
 - development
 - mobile
-cover: /images/covers/activity-transition-animations-like-the-vine-android-application.png
+cover: /images/covers/enhanced/activity-transition-animations-like-the-vine-android-application.webp
 date: '2013-06-26T13:05:09'
 disqus_identifier: '1438159289'
 slug: activity-transition-animations-like-the-vine-android-application

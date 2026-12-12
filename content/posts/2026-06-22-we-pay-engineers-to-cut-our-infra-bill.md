@@ -3,7 +3,7 @@ aliases:
 - /posts/2026/06/22/we-pay-engineers-to-cut-our-infra-bill/
 categories:
 - development
-cover: /images/covers/we-pay-engineers-to-cut-our-infra-bill.png
+cover: /images/covers/enhanced/we-pay-engineers-to-cut-our-infra-bill.webp
 date: 2026-06-22T08:00:00-0700
 slug: we-pay-engineers-to-cut-our-infra-bill
 tags:

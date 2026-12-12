@@ -6,7 +6,7 @@ author: Quentin
 categories:
 - development
 - web
-cover: /images/covers/mac-os-x-widget-for-airbrake-io-api.png
+cover: /images/covers/enhanced/mac-os-x-widget-for-airbrake-io-api.webp
 date: '2013-04-04T16:35:34'
 disqus_identifier: '1186679302'
 slug: mac-os-x-widget-for-airbrake-io-api

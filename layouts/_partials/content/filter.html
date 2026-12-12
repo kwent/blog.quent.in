@@ -1,0 +1,8 @@
+<div class="catalog-filter" hidden>
+  {{ partial "features/icon.html" (dict "name" "search" "size" "md") }}
+  <input type="search" aria-label="{{ .label }}" placeholder="{{ .label }}" autocomplete="off">
+  <output data-unit="{{ .unit }}" aria-live="polite"></output>
+</div>
+{{ with resources.Get "js/catalog.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}"></script>
+{{ end }}

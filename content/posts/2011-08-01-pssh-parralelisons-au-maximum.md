@@ -5,7 +5,7 @@ aliases:
 author: Quentin
 categories:
 - system
-cover: /images/covers/pssh-parralelisons-au-maximum.png
+cover: /images/covers/enhanced/pssh-parralelisons-au-maximum.webp
 date: '2011-08-01T14:45:04'
 disqus_identifier: '382021833'
 slug: pssh-parralelisons-au-maximum

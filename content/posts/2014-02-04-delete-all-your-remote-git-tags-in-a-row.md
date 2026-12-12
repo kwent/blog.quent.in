@@ -5,7 +5,7 @@ categories:
 - development
 - script
 - system
-cover: /images/covers/delete-all-your-remote-git-tags-in-a-row.png
+cover: /images/covers/enhanced/delete-all-your-remote-git-tags-in-a-row.webp
 date: 2014-02-04T19:41:53-0800
 slug: delete-all-your-remote-git-tags-in-a-row
 tags:

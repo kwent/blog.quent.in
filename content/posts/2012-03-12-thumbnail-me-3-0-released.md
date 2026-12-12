@@ -6,7 +6,7 @@ author: Quentin
 categories:
 - development
 - system
-cover: /images/covers/thumbnail-me-3-0-released.png
+cover: /images/covers/enhanced/thumbnail-me-3-0-released.webp
 date: '2012-03-12T12:54:14'
 disqus_identifier: '608128238'
 slug: thumbnail-me-3-0-released

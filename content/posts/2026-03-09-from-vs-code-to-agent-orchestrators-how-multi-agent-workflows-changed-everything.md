@@ -3,7 +3,7 @@ aliases:
 - /posts/2026/03/09/from-vs-code-to-agent-orchestrators-how-multi-agent-workflows-changed-everything/
 categories:
 - development
-cover: /images/covers/from-vs-code-to-agent-orchestrators-how-multi-agent-workflows-changed-everything.png
+cover: /images/covers/enhanced/from-vs-code-to-agent-orchestrators-how-multi-agent-workflows-changed-everything.webp
 date: 2026-03-09 08:47:29
 slug: from-vs-code-to-agent-orchestrators-how-multi-agent-workflows-changed-everything
 tags:

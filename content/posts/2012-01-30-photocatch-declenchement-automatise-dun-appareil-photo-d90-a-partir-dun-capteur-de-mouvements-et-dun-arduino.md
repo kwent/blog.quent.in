@@ -5,7 +5,7 @@ aliases:
 author: Quentin
 categories:
 - development
-cover: /images/covers/photocatch-declenchement-automatise-dun-appareil-photo-d90-a-partir-dun-capteur-de-mouvements-et-dun-arduino.png
+cover: /images/covers/enhanced/photocatch-declenchement-automatise-dun-appareil-photo-d90-a-partir-dun-capteur-de-mouvements-et-dun-arduino.webp
 date: '2012-01-30T09:21:03'
 disqus_identifier: '557476527'
 slug: photocatch-declenchement-automatise-dun-appareil-photo-d90-a-partir-dun-capteur-de-mouvements-et-dun-arduino

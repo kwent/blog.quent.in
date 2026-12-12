@@ -1,0 +1,13 @@
+{{/* Inline images can already be inside a link. Only standalone figures need a lightbox. */}}
+{{ if .IsBlock }}
+  <figure class="image-figure not-prose my-8" data-gallery-type="auto">
+    <div class="image-container">
+      {{ partial "content/image-processor.html" (dict
+          "context" .Page "src" .Destination "alt" .PlainText "caption" .Title
+          "enablePlaceholder" false "outputType" "img") }}
+    </div>
+    {{ with .Title }}<figcaption class="image-caption">{{ . }}</figcaption>{{ end }}
+  </figure>
+{{ else }}
+  <img loading="lazy" decoding="async" src="{{ .Destination }}" alt="{{ .PlainText }}" {{ with .Title }}title="{{ . }}"{{ end }}>
+{{ end }}

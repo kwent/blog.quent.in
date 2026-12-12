@@ -7,7 +7,7 @@ categories:
 - development
 - script
 - web
-cover: /images/covers/obfusquer-votre-adresse-mail-et-echapper-aux-spam.png
+cover: /images/covers/enhanced/obfusquer-votre-adresse-mail-et-echapper-aux-spam.webp
 date: '2011-08-09T18:32:20'
 disqus_identifier: '381555879'
 slug: obfusquer-votre-adresse-mail-et-echapper-aux-spam

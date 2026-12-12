@@ -1,5 +1,6 @@
 <!doctype html>
 <html
+  {{ if .IsHome }}class="front"{{ end }}
   lang="{{ site.LanguageCode }}"
   data-theme="{{ site.Params.colorScheme | default "default" }}">
   <head>
@@ -13,21 +14,9 @@
         // Set color theme
         document.documentElement.setAttribute('data-theme', colorScheme);
 
-        // Set dark/light mode based on preference
-        function applyTheme() {
-          if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
-        }
-
-        applyTheme();
-
-        // Listen for system theme changes
-        if (theme === 'system') {
-          window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
-        }
+        // Apply before first paint. The theme script handles subsequent changes.
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', theme === 'dark' || (theme === 'system' && systemDark));
       })();
     </script>
   </head>
@@ -64,7 +53,7 @@
   {{- end -}}
 
   {{- /* Determine if sidebar is needed */ -}}
-  {{- $needSidebar := and .IsPage $tocEnabled .TableOfContents (or (eq $tocPosition "left") (eq $tocPosition "right"))
+  {{- $needSidebar := and .IsPage $tocEnabled .Fragments.Headings (or (eq $tocPosition "left") (eq $tocPosition "right"))
   -}}
 
   <div
@@ -89,7 +78,9 @@
       {{ partial "navigation/header.html" . }}
 
       <div class="px-4 py-6">
-        {{ partial "navigation/breadcrumb.html" . }}
+        {{ if in (slice "taxonomy" "term") .Kind }}
+          {{ partial "navigation/breadcrumb.html" . }}
+        {{ end }}
         {{ block "main" . }}{{ end }}
       </div>
 
@@ -97,7 +88,7 @@
       {{ partial "ui/dock.html" . }}
       {{ partial "ui/search-modal.html" . }}
 
-      {{- if and .IsPage $tocEnabled .TableOfContents -}}
+      {{- if and .IsPage $tocEnabled .Fragments.Headings -}}
       {{ partial "ui/toc-card.html" . }}
       {{- end -}}
       {{ partial "features/katex.html" . }}

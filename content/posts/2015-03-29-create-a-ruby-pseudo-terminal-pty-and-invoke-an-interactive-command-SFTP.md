@@ -6,7 +6,7 @@ categories:
 - development
 - ruby
 - system
-cover: /images/covers/create-a-ruby-pseudo-terminal-pty-and-invoke-an-interactive-command-sftp.png
+cover: /images/covers/enhanced/create-a-ruby-pseudo-terminal-pty-and-invoke-an-interactive-command-sftp.webp
 date: 2015-03-29T22:37:51-0700
 slug: create-a-ruby-pseudo-terminal-pty-and-invoke-an-interactive-command-sftp
 tags:

@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from generate_covers import STYLE_DIRECTIVE, SUMMARIZER_PROMPT
+from generate_covers import pass1_summarize, pass2_generate_image
 
 BLOG_ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = BLOG_ROOT / "content" / "posts"
@@ -51,47 +51,9 @@ def generate_cover_image(
 
     client = genai.Client(api_key=api_key)
 
-    if custom_prompt:
-        # Custom prompt skips pass 1, goes straight to image generation
-        brief = custom_prompt
-    else:
-        # Pass 1: Generate image brief from title + tags
-        tag_str = f"Tags: {', '.join(tags)}" if tags else ""
-        user_prompt = f"Title: {title}\n{tag_str}\n\nArticle content:\n(New post, no content yet.)"
-
-        print("Pass 1: Generating image brief...")
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=[
-                {"role": "user", "parts": [{"text": f"{SUMMARIZER_PROMPT}\n\n{user_prompt}"}]},
-            ],
-        )
-        brief = response.text.strip()
-        print(f"Brief: {brief}")
-
-    # Pass 2: Generate image from brief
-    prompt = (
-        f'I need a cover image for a technical blog post titled "{title}".\n\n'
-        f"Image concept: {brief}\n\n"
-        f"{STYLE_DIRECTIVE}"
-    )
-
-    print("Pass 2: Generating cover image...")
-
-    response = client.models.generate_content(
-        model="gemini-2.5-flash-image",
-        contents=[prompt],
-        config=genai.types.GenerateContentConfig(
-            response_modalities=["IMAGE", "TEXT"],
-        ),
-    )
-
-    for part in response.candidates[0].content.parts:
-        if part.inline_data and part.inline_data.mime_type.startswith("image/"):
-            return part.inline_data.data
-
-    print("Warning: No image was generated in the response.")
-    return None
+    brief = custom_prompt or pass1_summarize(client, title, tags, "(New post, no content yet.)")
+    print(f"Brief: {brief}")
+    return pass2_generate_image(client, title, brief)
 
 
 def create_post(

@@ -6,7 +6,7 @@ categories:
 - development
 - script
 - system
-cover: /images/covers/backup-neo4j-database-to-aws-s3.png
+cover: /images/covers/enhanced/backup-neo4j-database-to-aws-s3.webp
 date: 2014-07-11T14:05:00-0700
 slug: backup-neo4j-database-to-aws-s3
 tags:

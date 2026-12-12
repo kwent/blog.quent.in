@@ -5,7 +5,7 @@ aliases:
 author: Quentin
 categories:
 - script
-cover: /images/covers/mkvmerge-remuxer-une-saison-a-la-volee.png
+cover: /images/covers/enhanced/mkvmerge-remuxer-une-saison-a-la-volee.webp
 date: '2011-08-04T11:39:30'
 disqus_identifier: '382023060'
 slug: mkvmerge-remuxer-une-saison-a-la-volee
