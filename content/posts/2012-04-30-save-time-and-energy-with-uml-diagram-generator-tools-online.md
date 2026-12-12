@@ -7,7 +7,7 @@ categories:
 - development
 - script
 - web
-cover: /images/covers/save-time-and-energy-with-uml-diagram-generator-tools-online.png
+cover: /images/covers/enhanced/save-time-and-energy-with-uml-diagram-generator-tools-online.webp
 date: '2012-04-30T10:55:05'
 disqus_identifier: '670037950'
 slug: save-time-and-energy-with-uml-diagram-generator-tools-online

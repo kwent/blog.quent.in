@@ -1,0 +1,2 @@
+{{ $avatar := resources.Get (strings.TrimPrefix "/" site.Params.author.avatar) }}
+{{ return ($avatar.Resize "96x webp q85").RelPermalink }}

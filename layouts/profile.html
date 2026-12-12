@@ -1,0 +1,12 @@
+{{ define "main" }}
+  {{ with site.Params.author }}
+    <header class="bio">
+      <img src="{{ .avatar }}" alt="{{ .name }}" width="128" height="128">
+      <h1>{{ .name }}</h1>
+    </header>
+  {{ end }}
+  <article class="prose dark:prose-invert essay">
+    {{ .Content }}
+    <p><a href="mailto:contact@quent.in">contact@quent.in</a></p>
+  </article>
+{{ end }}

@@ -1,0 +1,28 @@
+{{ $adjacent := slice }}
+<nav class="adjacent" aria-label="Adjacent articles">
+  {{ with .PrevInSection }}
+    {{ $adjacent = $adjacent | append . }}
+    <a rel="prev" href="{{ .RelPermalink }}">
+      <span class="stamp">← Older post</span>{{ .Title }}
+    </a>
+  {{ end }}
+  {{ with .NextInSection }}
+    {{ $adjacent = $adjacent | append . }}
+    <a rel="next" href="{{ .RelPermalink }}">
+      <span class="stamp">Newer post →</span>{{ .Title }}
+    </a>
+  {{ end }}
+</nav>
+{{ if site.Params.post.showRelated }}
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ $related := complement $adjacent ($posts.Related .) }}
+  {{ with first site.Params.post.relatedPostsCount $related }}
+    <section class="more-posts">
+      <div class="section-line">
+        <h2>Related writing</h2>
+        <a href="{{ "posts/" | relURL }}">All posts →</a>
+      </div>
+      {{ range . }}{{ partial "content/listing.html" . }}{{ end }}
+    </section>
+  {{ end }}
+{{ end }}

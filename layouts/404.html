@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <section class="missing">
+    <p class="stamp">404</p>
+    <h1>Page not found</h1>
+    <p><button type="button" onclick="window.Search.show()">Search the blog</button> or <a href="{{ "archives/" | relURL }}">browse the archives</a>.</p>
+  </section>
+  <section class="more-posts">
+    <div class="section-line"><h2>Recent writing</h2></div>
+    {{ range first 3 (where site.RegularPages "Section" "posts") }}
+      {{ partial "content/listing.html" . }}
+    {{ end }}
+  </section>
+{{ end }}

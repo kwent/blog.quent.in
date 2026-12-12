@@ -7,7 +7,7 @@ categories:
 - octopress
 - migration
 - system
-cover: /images/covers/migration-from-wordpress-to-octopress.png
+cover: /images/covers/enhanced/migration-from-wordpress-to-octopress.webp
 date: 2013-12-23T21:26:23-0800
 slug: migration-from-wordpress-to-octopress
 title: Migration from WordPress to Octopress

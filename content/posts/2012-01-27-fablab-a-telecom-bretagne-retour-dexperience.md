@@ -5,7 +5,7 @@ aliases:
 author: Quentin
 categories:
 - web
-cover: /images/covers/fablab-a-telecom-bretagne-retour-dexperience.png
+cover: /images/covers/enhanced/fablab-a-telecom-bretagne-retour-dexperience.webp
 date: '2012-01-27T14:17:59'
 disqus_identifier: '554597212'
 slug: fablab-a-telecom-bretagne-retour-dexperience

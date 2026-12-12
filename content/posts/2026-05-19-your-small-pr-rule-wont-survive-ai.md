@@ -3,7 +3,7 @@ aliases:
 - /posts/2026/05/19/your-small-pr-rule-wont-survive-ai/
 categories:
 - development
-cover: /images/covers/your-small-pr-rule-wont-survive-ai.png
+cover: /images/covers/enhanced/your-small-pr-rule-wont-survive-ai.webp
 date: 2026-05-19 08:00:00
 slug: your-small-pr-rule-wont-survive-ai
 tags:

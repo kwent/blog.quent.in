@@ -6,7 +6,7 @@ categories:
 - development
 - rails
 - ruby
-cover: /images/covers/adding-scopes-to-activerecord-base.png
+cover: /images/covers/enhanced/adding-scopes-to-activerecord-base.webp
 date: 2014-04-23T19:00:08-0800
 slug: adding-scopes-to-activerecord-base
 tags:

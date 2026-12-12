@@ -1,0 +1,23 @@
+{{ define "main" }}
+  <header class="directory">
+    <h1>{{ .Title }}</h1>
+    <a href="{{ "posts/" | relURL }}">Writing</a>
+    {{ if eq .Data.Plural "tags" }}
+      <a href="{{ "categories/" | relURL }}">Categories</a>
+    {{ else }}
+      <a href="{{ "tags/" | relURL }}">Tags</a>
+    {{ end }}
+  </header>
+  <div {{ if eq .Data.Plural "tags" }}class="catalog"{{ end }}>
+    {{ if eq .Data.Plural "tags" }}
+      {{ partial "content/filter.html" (dict "label" "Find a tag" "unit" "tag") }}
+    {{ end }}
+    <div class="term-list">
+      {{ range .Data.Terms.Alphabetical }}
+        <a href="{{ .Page.RelPermalink }}" data-keywords="{{ .Name }}">
+          <span>{{ .Name }}</span><small>{{ .Count }}</small>
+        </a>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}

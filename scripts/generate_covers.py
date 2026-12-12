@@ -9,6 +9,7 @@ Usage:
     uv run scripts/generate_covers.py                    # backfill all posts missing covers
     uv run scripts/generate_covers.py --dry-run          # preview what would be generated
     uv run scripts/generate_covers.py --post "slug"      # generate for a specific post
+    uv run scripts/generate_covers.py --post "slug" --preview  # keep originals and front matter
     uv run scripts/generate_covers.py --limit 5          # only process 5 posts
 
 Requires:
@@ -28,39 +29,26 @@ BLOG_ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = BLOG_ROOT / "content" / "posts"
 STATIC_IMAGES_DIR = BLOG_ROOT / "static" / "images" / "covers"
 
-# Consistent style directive shared across all cover generations.
-# This ensures visual cohesion when backfilling or creating new posts.
-# Written as natural language per Nano Banana prompt engineering best practices.
+IMAGE_MODEL = "gemini-nano-banana-3"
+
 STYLE_DIRECTIVE = (
-    "Create the image as a bold, eye-catching illustration in the style of a YouTube thumbnail — "
-    "vibrant, high-contrast, and impossible to scroll past. "
-    "Use rich saturated colors with strong complementary pairings: "
-    "electric blues with hot oranges, deep purples with bright cyans, "
-    "vivid teals with warm magentas. "
-    "The background should be a dramatic gradient or radial glow "
-    "with subtle light rays or bokeh effects "
-    "that create depth and energy. "
-    "Place a large, bold central icon or visual metaphor that fills most of the frame — "
-    "make it pop with a slight glow, drop shadow, or bright outline to give it punch. "
-    "The composition should feel dynamic and energetic, like a tech product launch visual. "
-    "Think Fireship YouTube thumbnails or Vercel conference graphics. "
-    "Do not include any text, letters, words, labels, or watermarks anywhere in the image. "
-    "Keep it as an illustration — no photorealism or stock photo aesthetics. "
-    "The final image should be in 16:9 landscape aspect ratio at 1792x1024 pixels."
+    "Create a bold, vivid digital illustration for a technical blog. "
+    "Build the scene around one unmistakable subject with a striking silhouette, "
+    "dramatic perspective, tactile detail and a luminous edge. "
+    "Choose a vibrant complementary pairing that suits this particular story, such as "
+    "electric blue and hot orange, deep violet and cyan, or teal and magenta. "
+    "Use a dark atmospheric background with directional light, subtle particles or "
+    "motion trails that reinforce the action. Fill the landscape frame and keep the "
+    "focal point readable at thumbnail size. No text, letters, logos, watermarks, "
+    "photorealism or stock photography."
 )
 
-# Pass 1 system prompt: instruct the text model to produce an image brief.
 SUMMARIZER_PROMPT = (
-    "You are an art director creating cover image briefs for a tech blog. "
-    "Read the article below and produce a short image brief (2-3 sentences max) that describes "
-    "a single abstract visual metaphor for this article. "
-    "Focus on one iconic symbol or scene that captures the core concept. "
-    "Be specific about the metaphor — describe what the central object looks like, "
-    "its shape, and any small supporting elements around it. "
-    "Do NOT suggest any text, letters, or words in the image. "
-    "Do NOT describe colors or style — just the subject and composition.\n\n"
-    'Example output: "A large magnifying glass hovering over a grid of tiny database cylinders, '
-    'with thin connection lines radiating outward like a spider web."'
+    "Read the article and propose one distinctive illustration in two short sentences. "
+    "Choose a concrete object or recognizable detail specific to the topic and give it "
+    "one surprising physical transformation or interaction that tells the story. "
+    "Describe the focal point, action and composition. Avoid generic desk scenes and "
+    "abstract diagrams. Omit lettering, colors and rendering style."
 )
 
 
@@ -119,16 +107,25 @@ def pass2_generate_image(client, title: str, image_brief: str) -> bytes | None:
     )
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash-image",
+        model=IMAGE_MODEL,
         contents=[prompt],
         config=genai.types.GenerateContentConfig(
-            response_modalities=["IMAGE", "TEXT"],
+            response_modalities=["IMAGE"],
+            image_config=genai.types.ImageConfig(aspect_ratio="4:3"),
         ),
     )
 
-    for part in response.candidates[0].content.parts:
+    for part in response.parts or []:
         if part.inline_data and part.inline_data.mime_type.startswith("image/"):
-            return part.inline_data.data
+            from io import BytesIO
+
+            from PIL import Image
+
+            # The API can return JPEG even though our cover paths end in .png.
+            with Image.open(BytesIO(part.inline_data.data)) as image:
+                output = BytesIO()
+                image.save(output, format="PNG")
+                return output.getvalue()
 
     return None
 
@@ -151,44 +148,39 @@ def main():
     parser.add_argument("--limit", type=int, default=0, help="Max posts (0=all)")
     parser.add_argument("--delay", type=float, default=2.0, help="Delay in seconds")
     parser.add_argument("--show-prompt", action="store_true", help="Print image brief")
+    parser.add_argument("--preview", action="store_true", help="Save a -journal.png copy only")
+    parser.add_argument("--cover-prompt", help="Use this scene for one post instead of pass 1")
     args = parser.parse_args()
-
-    from google import genai
-
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        print("Error: GEMINI_API_KEY environment variable not set.")
-        sys.exit(1)
-
-    client = genai.Client(api_key=api_key)
-
-    if args.dry_run:
-        posts = get_posts_missing_covers()
-        print(f"Found {len(posts)} posts without cover images:\n")
-        for p in posts:
-            post = frontmatter.load(p)
-            title = post.get("title", "Untitled")
-            tags = post.get("tags", []) or []
-            print(f"  - {title} ({p.name})")
-            if args.show_prompt:
-                brief = pass1_summarize(client, title, tags, post.content)
-                print(f"    Brief: {brief}\n")
-        return
-
-    STATIC_IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+    if (args.preview or args.cover_prompt) and not args.post:
+        parser.error("--preview and --cover-prompt require --post")
 
     if args.post:
         matches = [p for p in CONTENT_DIR.glob("*.md") if args.post in p.name]
         if not matches:
             print(f"Error: No post found matching '{args.post}'")
             sys.exit(1)
-        posts_to_process = matches[:1]
+        if len(matches) > 1:
+            parser.error("Multiple posts match. Use a more specific slug.")
+        posts_to_process = matches
     else:
         posts_to_process = get_posts_missing_covers()
 
     if args.limit > 0:
         posts_to_process = posts_to_process[: args.limit]
 
+    if args.dry_run and not args.show_prompt:
+        for path in posts_to_process:
+            print(path.name)
+        print(f"Found {len(posts_to_process)} posts.")
+        return
+
+    from google import genai
+
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        parser.error("Set GEMINI_API_KEY to generate cover art or briefs.")
+    client = genai.Client(api_key=api_key)
+    STATIC_IMAGES_DIR.mkdir(parents=True, exist_ok=True)
     total = len(posts_to_process)
     print(f"Processing {total} posts...\n")
 
@@ -204,21 +196,27 @@ def main():
         print(f"[{i}/{total}] {title}")
 
         try:
-            # Pass 1: Summarize article into image brief
-            brief = pass1_summarize(client, title, tags, post.content)
-            print(f"         Brief: {brief[:120]}...")
+            suffix = "-journal" if args.preview else ""
+            image_filename = f"{slug}{suffix}.png"
+            image_path = STATIC_IMAGES_DIR / image_filename
+            if args.preview and not args.dry_run and image_path.exists():
+                raise FileExistsError(f"Preview already exists: {image_path}")
+            brief = args.cover_prompt or pass1_summarize(client, title, tags, post.content)
+            print(f"         Brief: {brief}")
+            if args.dry_run:
+                continue
 
             # Pass 2: Generate image from brief
             image_data = pass2_generate_image(client, title, brief)
 
             if image_data:
-                image_filename = f"{slug}.png"
-                image_path = STATIC_IMAGES_DIR / image_filename
-                image_path.write_bytes(image_data)
+                with image_path.open("xb" if args.preview else "wb") as output:
+                    output.write(image_data)
 
                 cover_path = f"/images/covers/{image_filename}"
-                post["cover"] = cover_path
-                frontmatter.dump(post, path)
+                if not args.preview:
+                    post["cover"] = cover_path
+                    frontmatter.dump(post, path)
 
                 print(f"         -> {cover_path}")
                 success += 1
@@ -234,6 +232,8 @@ def main():
             time.sleep(args.delay)
 
     print(f"\nDone! {success} covers generated, {failed} failed.")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

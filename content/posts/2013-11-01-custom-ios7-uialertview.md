@@ -7,7 +7,7 @@ categories:
 - development
 - ios
 - mobile
-cover: /images/covers/custom-ios7-uialertview.png
+cover: /images/covers/enhanced/custom-ios7-uialertview.webp
 date: '2013-11-01T17:11:50'
 disqus_identifier: '1927300841'
 slug: custom-ios7-uialertview

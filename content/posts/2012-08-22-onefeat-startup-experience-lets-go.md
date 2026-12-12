@@ -7,7 +7,7 @@ categories:
 - development
 - startup
 - web
-cover: /images/covers/onefeat-startup-experience-lets-go.png
+cover: /images/covers/enhanced/onefeat-startup-experience-lets-go.webp
 date: '2012-07-18T11:45:26'
 disqus_identifier: '814492469'
 slug: onefeat-startup-experience-lets-go

@@ -5,7 +5,7 @@ author: Quentin
 categories:
 - development
 - web
-cover: /images/covers/real-time-logging-for-ironworker-with-logentries.png
+cover: /images/covers/enhanced/real-time-logging-for-ironworker-with-logentries.webp
 date: 2014-05-27T23:15:42-0700
 slug: real-time-logging-for-ironworker-with-logentries
 tags:

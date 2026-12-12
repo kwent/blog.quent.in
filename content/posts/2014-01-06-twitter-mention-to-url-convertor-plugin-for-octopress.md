@@ -6,7 +6,7 @@ categories:
 - web
 - octopress
 - script
-cover: /images/covers/twitter-mention-to-url-convertor-plugin-for-octopress.png
+cover: /images/covers/enhanced/twitter-mention-to-url-convertor-plugin-for-octopress.webp
 date: 2014-01-06T23:28:42-0800
 slug: twitter-mention-to-url-convertor-plugin-for-octopress
 tags:

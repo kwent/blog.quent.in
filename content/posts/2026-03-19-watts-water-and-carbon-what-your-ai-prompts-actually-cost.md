@@ -3,7 +3,7 @@ aliases:
 - /posts/2026/03/19/watts-water-and-carbon-what-your-ai-prompts-actually-cost/
 categories:
 - technology
-cover: /images/covers/watts-water-and-carbon-what-your-ai-prompts-actually-cost.png
+cover: /images/covers/enhanced/watts-water-and-carbon-what-your-ai-prompts-actually-cost.webp
 date: 2026-03-19 12:00:00
 slug: watts-water-and-carbon-what-your-ai-prompts-actually-cost
 tags:

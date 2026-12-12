@@ -4,7 +4,7 @@ aliases:
 - /posts/2026/02/24/maintaining-repositories-in-the-age-of-ai-is-no-longer-a-burden/
 categories:
 - development
-cover: /images/covers/from-maintainers-wanted-to-three-major-releases-in-a-weekend.png
+cover: /images/covers/enhanced/from-maintainers-wanted-to-three-major-releases-in-a-weekend.webp
 date: 2026-02-24 22:42:22
 slug: from-maintainers-wanted-to-three-major-releases-in-a-weekend
 tags:

@@ -4,7 +4,7 @@ aliases:
 categories:
 - development
 - web
-cover: /images/covers/back-online-from-octopress-to-hugo-from-silence-to-ai.png
+cover: /images/covers/enhanced/back-online-from-octopress-to-hugo-from-silence-to-ai.webp
 date: 2026-02-17 23:32:48
 slug: back-online-from-octopress-to-hugo-from-silence-to-ai
 tags:

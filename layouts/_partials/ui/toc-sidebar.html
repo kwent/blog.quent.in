@@ -1,0 +1,6 @@
+<div id="toc-sidebar" class="toc-sidebar">
+  <h2>On this page</h2>
+  <div id="toc-sidebar-content" class="toc-sidebar-scroll">
+    {{ replace .TableOfContents "id=\"TableOfContents\"" "aria-label=\"On this page\"" | safeHTML }}
+  </div>
+</div>

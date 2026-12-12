@@ -1,0 +1,5 @@
+<a class="entry" href="{{ .RelPermalink }}" data-keywords="{{ .Date.Format "2006" }} {{ with .Params.tags }}{{ delimit . " " }}{{ end }} {{ with .Params.categories }}{{ delimit . " " }}{{ end }}">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time>
+  <span>{{ .Title }}</span>
+  <small>{{ .ReadingTime }} min</small>
+</a>

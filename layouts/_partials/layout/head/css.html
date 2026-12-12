@@ -1,0 +1,14 @@
+{{/* Journal uses one palette. Drop the theme's bundled alternate color schemes. */}}
+{{ $compiled := resources.Get "css/compiled.css" }}
+{{ $base := replaceRE "\\[data-theme=[^]]+\\](?:\\.dark)?\\s*\\{[^{}]*\\}" "" $compiled.Content }}
+{{ $styles := slice (resources.FromString "css/base.css" $base) (resources.Get "css/design.css") }}
+{{ if and .IsPage (in .Content "chroma") }}
+  {{ $styles = $styles | append (resources.Get "css/chroma.css") }}
+{{ end }}
+{{ $name := cond (eq (len $styles) 3) "css/journal-code.css" "css/journal.css" }}
+{{ with $styles | resources.Concat $name | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+{{ if .Scratch.Get "lightboxEnabled" }}
+  <link rel="stylesheet" href="{{ "css/glightbox.min.css" | relURL }}">
+{{ end }}

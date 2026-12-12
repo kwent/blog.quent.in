@@ -4,7 +4,7 @@ aliases:
 categories:
 - development
 - accessibility
-cover: /images/covers/quiptree-browser-extension-to-display-quip-folders-and-files-in-tree-format.png
+cover: /images/covers/enhanced/quiptree-browser-extension-to-display-quip-folders-and-files-in-tree-format.webp
 date: 2015-06-18T10:00:00-0700
 slug: quiptree-browser-extension-to-display-quip-folders-and-files-in-tree-format
 tags:

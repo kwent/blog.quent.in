@@ -1,0 +1,48 @@
+{{ define "main" }}
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  <div class="writing">
+    {{ with site.Params.author }}
+      <section class="profile">
+        <div>
+          <h1>{{ .name }}</h1>
+          <p>{{ .title | safeHTML }}</p>
+          <p class="intro">I write about running an engineering team and how AI is changing the way we ship software.</p>
+        </div>
+        <div class="channels">
+          {{ range .social }}
+            <a href="{{ .url }}" aria-label="{{ .name }}">{{ partial "features/icon.html" (dict "name" .icon "size" "md") }}</a>
+          {{ end }}
+          <a href="{{ "index.xml" | relURL }}" aria-label="RSS">{{ partial "features/icon.html" (dict "name" "rss" "size" "md") }}</a>
+        </div>
+      </section>
+    {{ end }}
+    <section aria-label="Writing">
+        <div class="stories">
+          {{ range $i, $post := first (add 1 site.Params.home.recentPostsCount) $posts }}
+            {{ if eq $i 1 }}
+              <div class="section-line"><h2>More writing</h2><a href="{{ "posts/" | relURL }}">All posts →</a></div>
+            {{ end }}
+            <a class="story" href="{{ .RelPermalink }}">
+              {{ partial "content/cover.html" (dict "page" . "featured" (eq $i 0)) }}
+              <div>
+                <div class="stamp">{{ if not $i }}<strong>Latest</strong>{{ end }} {{ .Date.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read</div>
+                <h2>{{ .Title }}</h2>
+                {{ if not $i }}
+                  <p>{{ index (split .Content "</p>") 0 | plainify | htmlUnescape | truncate 200 }}</p>
+                  <span>Read article →</span>
+                {{ end }}
+              </div>
+            </a>
+          {{ end }}
+        </div>
+        {{ with site.Params.home.selected }}
+          <section class="picks">
+            <h2>Selected writing</h2>
+            {{ range . }}
+              {{ with site.GetPage . }}{{ partial "content/entry.html" . }}{{ end }}
+            {{ end }}
+          </section>
+        {{ end }}
+    </section>
+  </div>
+{{ end }}

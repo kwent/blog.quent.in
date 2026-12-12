@@ -1,0 +1,7 @@
+<a class="story listing" href="{{ .RelPermalink }}">
+  {{ partial "content/cover.html" (dict "page" . "featured" false) }}
+  <div>
+    <div class="stamp">{{ .Date.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read</div>
+    <h2>{{ .Title }}</h2>
+  </div>
+</a>

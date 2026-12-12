@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <header class="directory">
+    <h1>Writing</h1>
+    <a href="{{ "categories/" | relURL }}">Categories</a>
+    <a href="{{ "tags/" | relURL }}">Tags</a>
+  </header>
+  {{ range .Paginator.Pages }}
+    {{ partial "content/listing.html" . }}
+  {{ end }}
+  {{ partial "navigation/pagination.html" . }}
+{{ end }}

@@ -5,7 +5,7 @@ aliases:
 - /blog/2026/09/24/writing-code-is-dead-the-people-who-loved-it-are-still-here/
 categories:
 - development
-cover: /images/covers/the-hardest-part-of-ai-coding-has-nothing-to-do-with-code.png
+cover: /images/covers/enhanced/the-hardest-part-of-ai-coding-has-nothing-to-do-with-code.webp
 date: 2026-09-24T09:00:00-0700
 draft: false
 slug: the-hardest-part-of-ai-coding-has-nothing-to-do-with-code

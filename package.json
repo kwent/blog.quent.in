@@ -1,0 +1,19 @@
+{
+  "name": "blog-quent-in-checks",
+  "private": true,
+  "scripts": {
+    "build": "hugo --gc --minify --destination .audit-site --cleanDestinationDir",
+    "verify:lighthouse": "node scripts/verify-lighthouse.mjs",
+    "verify:a11y": "node scripts/verify-a11y.mjs",
+    "verify:site": "node scripts/verify-site.mjs",
+    "lint": "oxlint --deny-warnings assets/js scripts/*.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.8.0",
+    "oxlint": "1.97.0",
+    "playwright": "1.66.0",
+    "sirv": "3.0.2"
+  }
+}

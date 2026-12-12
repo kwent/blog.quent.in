@@ -1,0 +1,6 @@
+{{- $external := or (hasPrefix .Destination "https://") (hasPrefix .Destination "http://") -}}
+{{- /* Hugo renders linked images as figures. Keep their alt text inside the
+       original link and avoid wrapping a second lightbox link around them. */ -}}
+{{- $body := replaceRE "(?s)<figure[^>]*>.*?(<img[[:space:]][^>]*>).*?</figure>" "$1" .Text -}}
+<a href="{{ .Destination }}"{{ with .Title }} title="{{ . }}"{{ end }}
+  {{- if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $body | safeHTML }}</a>

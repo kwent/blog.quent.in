@@ -6,7 +6,7 @@ categories:
 - development
 - script
 - system
-cover: /images/covers/export-all-mixpanel-people-to-a-json-file.png
+cover: /images/covers/enhanced/export-all-mixpanel-people-to-a-json-file.webp
 date: 2014-07-15T13:32:01-0700
 slug: export-all-mixpanel-people-to-a-json-file
 tags:

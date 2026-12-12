@@ -1,0 +1,11 @@
+<footer class="colophon">
+  <small>© {{ now.Year }} {{ site.Title }}</small>
+  <nav aria-label="Footer">
+    {{ range site.Menus.footer }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+    {{ range site.Menus.social }}
+      <a href="{{ .URL }}" aria-label="{{ .Name }}">
+        {{ partial "features/icon.html" (dict "name" .Params.icon "size" "md") }}
+      </a>
+    {{ end }}
+  </nav>
+</footer>

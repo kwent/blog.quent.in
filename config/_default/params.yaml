@@ -9,7 +9,7 @@ shortName: "QR Blog"
 author:
   name: "Quentin Rousseau"
   title: 'CTO & Co-founder at <a href="https://rootly.com" target="_blank" rel="noopener noreferrer">Rootly</a> (YC S21)'
-  description: "Former Instacart SRE. Rock climber & wine enthusiast."
+  description: "Former Instacart SRE. Based in San Francisco."
   location: "San Francisco, CA"
   avatar: "/images/avatar.jpg"
   social:
@@ -45,14 +45,14 @@ contentWidth: "56rem"
 # TOC (Table of Contents)
 toc:
   enabled: true
-  position: "card"
+  position: "right"
   maxHeight: "80vh"
 
 # Default color scheme - using dracula for dark aesthetic
 colorScheme: "dracula"
 
-# Default theme mode - dark by default
-defaultTheme: "dark"
+# Follow the reader's system appearance until they choose a mode.
+defaultTheme: "system"
 
 # Available themes
 themes:
@@ -75,9 +75,10 @@ themes:
 # Home page configuration
 home:
   recentPostsCount: 6
-  contentOrder:
-    - author-section
-    - recent-posts
+  selected:
+    - /posts/2026-02-18-rethinking-how-we-evaluate-product-engineers-in-the-ai-era
+    - /posts/2026-03-19-watts-water-and-carbon-what-your-ai-prompts-actually-cost
+    - /posts/2026-02-24-from-maintainers-wanted-to-three-major-releases-in-a-weekend
 
 # Post configuration
 post:
@@ -110,7 +111,7 @@ mermaid:
 
 # Lightbox for images
 lightbox:
-  enabled: true
+  enabled: false
   loop: true
   width: 80vw
   height: 80vh

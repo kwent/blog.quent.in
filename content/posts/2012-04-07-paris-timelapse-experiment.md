@@ -5,7 +5,7 @@ aliases:
 author: Quentin
 categories:
 - photography
-cover: /images/covers/paris-timelapse-experiment.png
+cover: /images/covers/enhanced/paris-timelapse-experiment.webp
 date: '2012-04-07T10:13:44'
 disqus_identifier: '640057888'
 slug: paris-timelapse-experiment
@@ -48,6 +48,6 @@ Mathieu Lacrouts for music choice. [mathieulacrouts.fr][1]
 
 ###  VIDEO
 
-{{< vimeo 39858048 >}}
+{{< vimeo id="39858048" title="Paris Timelapse Experiment" >}}
 
 [1]: https://www.mathieulacrouts.fr

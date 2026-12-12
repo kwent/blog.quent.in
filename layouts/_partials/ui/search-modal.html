@@ -1,0 +1,10 @@
+<dialog id="search-modal" aria-label="Search writing" data-index="{{ "index.json" | relURL }}">
+  <form method="dialog">
+    {{ partial "features/icon.html" (dict "name" "search" "size" "md") }}
+    <input id="search-input" autofocus type="search" aria-label="Search posts"
+           placeholder="Search posts" autocomplete="off" aria-controls="search-items">
+    <button type="submit" aria-label="Close search" title="Close search (Esc)">×</button>
+  </form>
+  <p id="search-stats" role="status"></p>
+  <div id="search-items"></div>
+</dialog>
